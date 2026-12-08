@@ -1,0 +1,36 @@
+---
+// A link that leaves the site. Adds a small arrow after the text.
+interface Props {
+  href: string;
+}
+const { href } = Astro.props;
+---
+
+<a class="ext" href={href} target="_blank" rel="noopener noreferrer"
+  ><slot /><svg class="ext__arrow" viewBox="0 0 10 10" width="0.7em" height="0.7em" aria-hidden="true" focusable="false"
+    ><path d="M2 8 8 2M3.5 2H8v4.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></svg
+  ><span class="visually-hidden"> (opens in a new tab)</span></a
+>
+
+<style>
+  .ext {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3em;
+  }
+  .ext__arrow {
+    flex: none;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .ext:hover .ext__arrow {
+    transform: translate(2px, -2px);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

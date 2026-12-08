@@ -1,0 +1,54 @@
+---
+// Page shell: head, global styles and the page colours.
+import '../styles/global.css';
+import { site } from '../site';
+
+interface Props {
+  title: string;
+  description?: string;
+  bg: string;
+  color: string;
+  /** URLs of woff2 files used above the fold, preloaded so text doesn't swap late. */
+  preloadFonts?: string[];
+}
+const { title, description, bg, color, preloadFonts = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+// Tells search engines who the site is about, so searches for the name find it.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: Astro.site?.href,
+  jobTitle: site.role,
+  worksFor: { '@type': 'Organization', name: site.employer },
+  sameAs: site.links.map((l) => l.href),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    {description && <meta name="description" content={description} />}
+    {preloadFonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+    <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body style={`background:${bg};color:${color}`}>
+    <slot />
+  </body>
+</html>
