@@ -1,6 +1,6 @@
 # Portfolio website
 
-Static portfolio built with Astro and Tailwind v4 (used for its CSS reset).
+Static portfolio built with Astro and plain CSS.
 
 ## Commands
 
