@@ -1,6 +1,5 @@
-/* Page colours and fonts are set in index.astro. This file only holds site-wide basics. */
+/* Colours are in src/themes.ts and fonts in index.astro. This file only holds site-wide basics. */
 :root {
-  color-scheme: light;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 200ms;
   --dur-base: 500ms;
@@ -51,6 +50,8 @@ html {
   scroll-behavior: smooth;
 }
 body {
+  background: var(--bg);
+  color: var(--ink);
   font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -60,7 +61,7 @@ a {
   transition: text-decoration-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 :focus-visible {
-  outline: 2px solid hsl(172 66% 28%);
+  outline: 2px solid currentColor;
   outline-offset: 3px;
   border-radius: 2px;
 }

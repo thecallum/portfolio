@@ -1,6 +1,6 @@
 ---
-// Landing page. Warm teal: name in Sora on a dark teal block,
-// hairline rows and a dark footer block. Colours live in `colours` below.
+// Landing page: name in Sora on a block of colour, hairline rows and a dark footer block.
+// Colours come from src/themes.ts.
 import '@fontsource-variable/sora';
 import '@fontsource-variable/dm-sans';
 import '@fontsource/ibm-plex-mono/400.css';
@@ -12,22 +12,17 @@ import Base from '../layouts/Base.astro';
 import Grain from '../components/Grain.astro';
 import ExternalLink from '../components/ExternalLink.astro';
 import Constellations from '../components/Constellations.astro';
+import ThemePicker from '../components/ThemePicker.astro';
 import { getProjects, pad } from '../lib/projects';
 import { site } from '../site';
+import { cream } from '../themes';
 
-const colours = {
-  bg: 'hsl(172 30% 80%)', // page
-  hero: 'hsl(178 42% 18%)', // dark block behind the name
-  ink: 'hsl(178 45% 13%)', // text, and the footer block background
-  paper: '#f1eddf', // text on the dark blocks (name and footer)
-  highlight: 'hsl(172 66% 28%)', // selected text: a mid teal with cream text on top (4.6:1)
-};
 const projects = await getProjects();
 ---
 
-<Base title={site.title} description={site.description} bg={colours.bg} color={colours.ink} preloadFonts={[soraUrl, dmSansUrl, plex400Url]}>
+<Base title={site.title} description={site.description} preloadFonts={[soraUrl, dmSansUrl, plex400Url]}>
   <Grain opacity={0.17} />
-  <div class="d cover mono" style={`--ink:${colours.ink};--hero:${colours.hero};--paper:${colours.paper};--hl:${colours.highlight};--lab:'IBM Plex Mono', ui-monospace, monospace;--ls:dotted;--lc:color-mix(in srgb, ${colours.ink} 40%, transparent)`}>
+  <div class="d cover mono" style={`--paper:${cream}`}>
     <div class="first">
       <Constellations />
       <header class="top">
@@ -61,23 +56,23 @@ const projects = await getProjects();
 
     <section id="contact" class="contact">
       <h2>Let's talk.</h2>
-      <p><a href={`mailto:${site.email}`}>{site.email}</a>{site.links.map((l) => <ExternalLink href={l.href}>{l.label}</ExternalLink>)}</p>
+      <div class="foot">
+        <p><a href={`mailto:${site.email}`}>{site.email}</a>{site.links.map((l) => <ExternalLink href={l.href}>{l.label}</ExternalLink>)}</p>
+        <ThemePicker />
+      </div>
     </section>
   </div>
 </Base>
 
 <style>
-  /* Text selection. Cream on mid teal passes contrast (4.6:1), including in the dark footer block. */
   :global(.d ::selection), :global(.d::selection) { background: var(--hl); color: var(--paper); }
-  /* The default teal focus outline is hard to see on the dark blocks. */
-  .first :global(:focus-visible), .contact :global(:focus-visible) { outline-color: var(--paper); }
-  .d { --soft: color-mix(in srgb, var(--ink) 80%, transparent); --line: var(--lc); --pad: clamp(20px, 5vw, 72px); font-family: 'DM Sans Variable', system-ui, sans-serif; line-height: 1.6; padding-inline: var(--pad); }
+  .d { --lab: 'IBM Plex Mono', ui-monospace, monospace; --ls: dotted; --lc: color-mix(in srgb, var(--ink) 40%, transparent); --soft: color-mix(in srgb, var(--ink) 80%, transparent); --line: var(--lc); --pad: clamp(20px, 5vw, 72px); font-family: 'DM Sans Variable', system-ui, sans-serif; line-height: 1.6; padding-inline: var(--pad); }
   h1, h2 { font-family: 'Sora Variable', system-ui, sans-serif; font-weight: 500; letter-spacing: -0.035em; margin: 0; line-height: 1.02; }
   p { margin: 0; }
   .eyebrow { font-family: var(--lab); font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); margin-bottom: 28px; }
   .mono .eyebrow { font-size: 0.75rem; letter-spacing: 0.06em; }
 
-  .first { position: relative; isolation: isolate; display: flex; flex-direction: column; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); background: var(--hero); color: var(--paper); --ink: var(--paper); --soft: color-mix(in srgb, var(--paper) 80%, transparent); }
+  .first { position: relative; isolation: isolate; display: flex; flex-direction: column; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); background: var(--hero); color: var(--hero-text); --ink: var(--hero-text); --soft: color-mix(in srgb, var(--hero-text) 80%, transparent); }
   /* Shorter than the screen, so the first side project peeks in at the bottom. */
   .cover .first { min-height: calc(100svh - 190px); }
   .top { display: flex; justify-content: flex-end; align-items: center; padding-block: 28px; }
@@ -112,7 +107,8 @@ const projects = await getProjects();
   .proj .code :global(a:hover) { text-decoration-style: solid; }
   .metric .st { font-size: 1.25rem; letter-spacing: -0.02em; }
 
-  .contact { margin: clamp(80px, 12vw, 180px) calc(-1 * var(--pad)) 0; padding: clamp(80px, 12vw, 180px) var(--pad); background: var(--ink); color: var(--paper); }
+  .contact { margin: clamp(80px, 12vw, 180px) calc(-1 * var(--pad)) 0; padding: clamp(80px, 12vw, 180px) var(--pad); background: var(--footer); color: var(--paper); }
   .contact h2 { font-size: clamp(3.5rem, 0.5rem + 12vw, 12rem); line-height: 0.9; }
-  .contact p { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px 28px; }
+  .foot { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px 28px; }
+  .foot p { display: flex; flex-wrap: wrap; gap: 12px 28px; }
 </style>

@@ -1,0 +1,47 @@
+---
+// A row of dots for choosing a colour theme. Themes live in src/themes.ts.
+// Base.astro applies the saved theme before the page paints.
+import { themes } from '../themes';
+---
+
+<div class="themes" role="radiogroup" aria-labelledby="theme-label">
+  <span class="title" id="theme-label">Theme</span>
+  {
+    themes.map((t, i) => (
+      <label title={t.name}>
+        <input class="hide" type="radio" name="theme" value={t.id} checked={i === 0} autocomplete="off" />
+        <span class="dot" style={`background:${t.dot}`} />
+        <span class="hide">{t.name}</span>
+      </label>
+    ))
+  }
+</div>
+<noscript><style is:inline>.themes { display: none !important; }</style></noscript>
+
+<script>
+  const radios = [...document.querySelectorAll<HTMLInputElement>('.themes input')];
+  const active = document.documentElement.dataset.theme;
+  for (const radio of radios) {
+    if (radio.value === active) radio.checked = true;
+    radio.addEventListener('change', () => {
+      document.documentElement.dataset.theme = radio.value;
+      try {
+        localStorage.setItem('theme', radio.value);
+      } catch {
+        // Storage is blocked: the theme still changes, it just isn't remembered.
+      }
+    });
+  }
+</script>
+
+<style>
+  /* Each label is a 24px tap target around a 12px dot. The margin lines the last dot up with the page edge. */
+  .themes { display: flex; align-items: center; margin-right: -6px; }
+  .title { margin-right: 8px; font-family: var(--lab); font-size: 0.8125rem; }
+  label { position: relative; display: grid; place-items: center; width: 24px; height: 24px; cursor: pointer; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent); transition: transform var(--dur-fast) var(--ease-out); }
+  label:hover .dot { transform: scale(1.15); }
+  input:checked + .dot { box-shadow: 0 0 0 2.5px var(--footer), 0 0 0 3.5px currentColor; }
+  input:focus-visible + .dot { outline: 2px solid currentColor; outline-offset: 5px; }
+  .hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>

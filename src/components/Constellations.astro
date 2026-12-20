@@ -1,6 +1,6 @@
 ---
 // Slow dots that join up with thin lines when close, drawn behind the content of a dark block.
-// The parent needs `position: relative; isolation: isolate`.
+// Uses the block's text colour. The parent needs `position: relative; isolation: isolate`.
 // Drawn in the browser: without JavaScript the block is just its plain background.
 ---
 
@@ -11,7 +11,6 @@
   const MAX_DOTS = 150;
   const REACH = 130; // dots closer than this many pixels are joined
   const SPEED = 7; // pixels per second
-  const COLOUR = '241, 237, 223';
 
   const canvas = document.querySelector<HTMLCanvasElement>('.constellations');
   const ctx = canvas?.getContext('2d');
@@ -59,17 +58,18 @@
         for (const q of points.slice(i + 1)) {
           const distance = Math.hypot(p.x - q.x, p.y - q.y);
           if (distance > REACH) continue;
-          ctx.strokeStyle = `rgba(${COLOUR}, ${0.22 * (1 - distance / REACH)})`;
+          ctx.globalAlpha = 0.22 * (1 - distance / REACH);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
           ctx.stroke();
         }
-        ctx.fillStyle = `rgba(${COLOUR}, 0.5)`;
+        ctx.globalAlpha = 0.5;
         ctx.beginPath();
         ctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2);
         ctx.fill();
       });
+      ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = 'destination-out';
       ctx.drawImage(mask, 0, 0, w, h);
       ctx.globalCompositeOperation = 'source-over';
@@ -84,6 +84,7 @@
     const update = () => {
       cancelAnimationFrame(frame);
       if (!w || !h) return;
+      ctx.strokeStyle = ctx.fillStyle = getComputedStyle(canvas).color;
       draw();
       if (visible && !reduce.matches) {
         last = performance.now();
@@ -108,6 +109,8 @@
       update();
     }).observe(canvas);
     reduce.addEventListener('change', update);
+    // Redraw in the new colour when the theme changes.
+    new MutationObserver(update).observe(document.documentElement, { attributeFilter: ['data-theme'] });
   }
 </script>
 
