@@ -73,8 +73,7 @@ const projects = await getProjects();
   .mono .eyebrow { font-size: 0.75rem; letter-spacing: 0.06em; }
 
   .first { position: relative; isolation: isolate; display: flex; flex-direction: column; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); background: var(--hero); color: var(--hero-text); --ink: var(--hero-text); --soft: color-mix(in srgb, var(--hero-text) 80%, transparent); }
-  /* Shorter than the screen, so the first side project peeks in at the bottom. */
-  .cover .first { min-height: calc(100svh - 190px); }
+  .cover .first { min-height: 100svh; }
   .top { display: flex; justify-content: flex-end; align-items: center; padding-block: 28px; }
   nav { display: flex; gap: 26px; font-family: var(--lab); font-size: 0.9375rem; }
   .mono nav { font-size: 0.8125rem; }
