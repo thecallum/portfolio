@@ -72,8 +72,8 @@ const projects = await getProjects();
   /* The default teal focus outline is hard to see on the dark blocks. */
   .first :global(:focus-visible), .contact :global(:focus-visible) { outline-color: var(--paper); }
   .d { --soft: color-mix(in srgb, var(--ink) 80%, transparent); --line: var(--lc); --pad: clamp(20px, 5vw, 72px); font-family: 'DM Sans Variable', system-ui, sans-serif; line-height: 1.6; padding-inline: var(--pad); }
-  h1, h2, h3 { font-family: 'Sora Variable', system-ui, sans-serif; font-weight: 500; letter-spacing: -0.035em; margin: 0; line-height: 1.02; }
-  p, blockquote { margin: 0; }
+  h1, h2 { font-family: 'Sora Variable', system-ui, sans-serif; font-weight: 500; letter-spacing: -0.035em; margin: 0; line-height: 1.02; }
+  p { margin: 0; }
   .eyebrow { font-family: var(--lab); font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); margin-bottom: 28px; }
   .mono .eyebrow { font-size: 0.75rem; letter-spacing: 0.06em; }
 
@@ -101,7 +101,7 @@ const projects = await getProjects();
   .row h2 { font-size: clamp(1.8rem, 1rem + 2.4vw, 3.4rem); }
   .copy { display: grid; gap: 12px; max-width: 46ch; color: var(--soft); }
   .n { font-family: var(--lab); font-size: 0.8125rem; color: var(--soft); padding-top: 8px; }
-  .metric { text-align: right; display: grid; } .metric strong { font-family: 'Sora Variable'; font-weight: 500; font-size: 2rem; letter-spacing: -0.03em; } .metric span { font-family: var(--lab); font-size: 0.8125rem; color: var(--soft); }
+  .metric { text-align: right; display: grid; } .metric strong { font-family: 'Sora Variable'; font-weight: 500; font-size: 2rem; letter-spacing: -0.03em; }
   @media (max-width: 900px) { .row { grid-template-columns: 1fr; gap: 12px; } .metric { text-align: left; } }
 
   .proj { padding-block: 36px; }
