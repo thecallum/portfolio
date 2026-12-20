@@ -2,9 +2,9 @@
 export const site = {
   name: 'Callum Macpherson',
   monogram: 'C',
-  title: 'Callum Macpherson, software developer',
+  title: 'Callum Macpherson, software engineer',
   description: 'Callum Macpherson is a software engineer building reliable public-sector digital services in the UK.',
-  tagline: 'Software developer building reliable, accessible services that people depend on.',
+  tagline: 'Software engineer building reliable, accessible services that people depend on.',
   location: 'United Kingdom',
   role: 'Software Engineer',
   employer: 'London Borough of Hackney',
@@ -14,12 +14,12 @@ export const site = {
     { label: 'LinkedIn', href: 'https://uk.linkedin.com/in/callum-macpherson-0b086724b' },
   ],
   about: [
-    'I am a software developer with 8+ years of experience in digital public services. I work mainly in C#, .NET and TypeScript, and I like turning complex problems into simple solutions.',
+    'I am a software engineer with 8+ years of experience in digital public services. I work mainly in C#, .NET and TypeScript, and I like turning complex problems into simple solutions.',
     'Most of my work is C# and TypeScript, with a focus on testing, accessibility and keeping systems simple enough to change safely.',
     'Outside work I build small tools and side projects, mostly to learn something new.',
   ],
   stats: [
-    { value: '8+', label: 'years as a software developer' },
+    { value: '8+', label: 'years as a software engineer' },
     { value: '~500', label: 'daily users on a system I own' },
     { value: '£50k', label: 'saved a year by one project' },
   ],
