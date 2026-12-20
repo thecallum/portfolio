@@ -1,17 +1,16 @@
 ---
-// Page shell: head, global styles and the page colours.
+// Page shell: head, global styles and the colour theme.
 import '../styles/global.css';
 import { site } from '../site';
+import { themeCss, themes } from '../themes';
 
 interface Props {
   title: string;
   description?: string;
-  bg: string;
-  color: string;
   /** URLs of woff2 files used above the fold, preloaded so text doesn't swap late. */
   preloadFonts?: string[];
 }
-const { title, description, bg, color, preloadFonts = [] } = Astro.props;
+const { title, description, preloadFonts = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Tells search engines who the site is about, so searches for the name find it.
 const person = {
@@ -23,6 +22,7 @@ const person = {
   worksFor: { '@type': 'Organization', name: site.employer },
   sameAs: site.links.map((l) => l.href),
 };
+const themeIds = themes.map((t) => t.id);
 ---
 
 <!doctype html>
@@ -34,6 +34,19 @@ const person = {
     {description && <meta name="description" content={description} />}
     {preloadFonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <title>{title}</title>
+    <style is:inline set:html={themeCss}></style>
+    {/* Colours the browser's top bar on some phones. Kept in step with the theme here and in ThemePicker. */}
+    <meta name="theme-color" content={themes[0].hero} />
+    {/* Apply the visitor's saved theme before anything is drawn, so the default doesn't flash first. */}
+    <script is:inline define:vars={{ themeIds }}>
+      try {
+        const saved = localStorage.getItem('theme');
+        if (themeIds.includes(saved)) {
+          document.documentElement.dataset.theme = saved;
+          document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--hero').trim();
+        }
+      } catch {}
+    </script>
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
@@ -48,7 +61,7 @@ const person = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
-  <body style={`background:${bg};color:${color}`}>
+  <body>
     <slot />
   </body>
 </html>
