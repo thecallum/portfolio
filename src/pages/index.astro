@@ -24,7 +24,6 @@ const colours = {
   highlight: 'hsl(172 66% 28%)', // selected text: a mid teal with cream text on top (4.6:1)
 };
 const projects = await getProjects();
-const statusLabel = { idea: 'Idea', 'in-progress': 'In progress', live: 'Live', complete: 'Complete', archived: 'Archived' } as const;
 ---
 
 <Base title={site.title} description={site.description} bg={colours.bg} color={colours.ink} preloadFonts={[soraUrl, dmSansUrl, plex400Url, plex600Url]}>
@@ -73,7 +72,7 @@ const statusLabel = { idea: 'Idea', 'in-progress': 'In progress', live: 'Live', 
               <p class="tags">{p.data.tags.join(' / ')}</p>
               {p.data.repos.length > 0 && <p class="code">{p.data.repos.map((r) => <ExternalLink href={r.href}>{r.label === 'Code' ? 'Code' : `${r.label} code`}</ExternalLink>)}</p>}
             </div>
-            <p class="metric"><strong class="st">{statusLabel[p.data.status]}</strong><span>{p.data.year}</span></p>
+            <p class="metric"><strong class="st">{p.data.year}</strong></p>
           </article>
         ))
       }
