@@ -35,11 +35,16 @@ const themeIds = themes.map((t) => t.id);
     {preloadFonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <title>{title}</title>
     <style is:inline set:html={themeCss}></style>
+    {/* Colours the browser's top bar on some phones. Kept in step with the theme here and in ThemePicker. */}
+    <meta name="theme-color" content={themes[0].hero} />
     {/* Apply the visitor's saved theme before anything is drawn, so the default doesn't flash first. */}
     <script is:inline define:vars={{ themeIds }}>
       try {
         const saved = localStorage.getItem('theme');
-        if (themeIds.includes(saved)) document.documentElement.dataset.theme = saved;
+        if (themeIds.includes(saved)) {
+          document.documentElement.dataset.theme = saved;
+          document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--hero').trim();
+        }
       } catch {}
     </script>
     <link rel="canonical" href={canonical} />

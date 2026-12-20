@@ -23,20 +23,20 @@ const projects = await getProjects();
 <Base title={site.title} description={site.description} preloadFonts={[soraUrl, dmSansUrl, plex400Url]}>
   <Grain opacity={0.17} />
   <div class="d cover mono" style={`--paper:${cream}`}>
-    <div class="first">
+    <header class="first">
       <Constellations />
-      <header class="top">
+      <div class="top">
         <nav aria-label="Primary"><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
-      </header>
+      </div>
 
       <section id="top" class="hero">
         <p class="eyebrow" data-reveal style="--i:0">{site.role} · {site.location}</p>
         <h1 data-reveal style="--i:1">{site.name}</h1>
         <p class="sub" data-reveal style="--i:2">{site.about}</p>
       </section>
-    </div>
+    </header>
 
-    <section id="projects" class="sec">
+    <main id="projects" class="sec">
       <p class="eyebrow">Side projects</p>
       {
         projects.map((p, i) => (
@@ -52,15 +52,15 @@ const projects = await getProjects();
           </article>
         ))
       }
-    </section>
+    </main>
 
-    <section id="contact" class="contact">
+    <footer id="contact" class="contact">
       <h2>Let's talk.</h2>
       <div class="foot">
         <p><a href={`mailto:${site.email}`}>{site.email}</a>{site.links.map((l) => <ExternalLink href={l.href}>{l.label}</ExternalLink>)}</p>
         <ThemePicker />
       </div>
-    </section>
+    </footer>
   </div>
 </Base>
 

@@ -25,6 +25,8 @@ import { themes } from '../themes';
     if (radio.value === active) radio.checked = true;
     radio.addEventListener('change', () => {
       document.documentElement.dataset.theme = radio.value;
+      const bar = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      if (bar) bar.content = getComputedStyle(document.documentElement).getPropertyValue('--hero').trim();
       try {
         localStorage.setItem('theme', radio.value);
       } catch {
