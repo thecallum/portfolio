@@ -80,7 +80,7 @@ const projects = await getProjects();
 
     <section id="years" class="band">
       <p class="eyebrow">Years</p>
-      {site.experience.map((e) => <article class="yr"><h2>{e.period}</h2><div><h3>{e.role}, {e.org}</h3><p>{e.summary}</p></div></article>)}
+      {site.experience.map((e) => <article class="yr"><h2>{e.period}</h2><div><h3>{e.role}, {e.org}</h3><p>{e.summary}</p><p class="tags">{e.tech.join(' / ')}</p></div></article>)}
     </section>
 
     <section id="ways" class="sec">
@@ -184,9 +184,10 @@ const projects = await getProjects();
   .yr { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px 32px; padding-block: 44px; border-top: 1px var(--ls) var(--line); }
   .yr > h2 { font-size: clamp(2rem, 1rem + 3vw, 4rem); } .yr h3 { font-size: 1.5rem; margin-bottom: 12px; } .yr p { color: var(--soft); max-width: 56ch; }
   @media (max-width: 800px) { .yr { grid-template-columns: 1fr; } }
+  .yr .tags { margin-top: 16px; }
   .proj { padding-block: 36px; }
   .proj h2 { font-size: clamp(1.6rem, 1rem + 1.8vw, 2.6rem); }
-  .proj .tags { font-family: var(--lab); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .tags { font-family: var(--lab); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; }
   .proj .code { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(--lab); font-size: 0.8125rem; }
   .proj .code :global(a) { color: var(--ink); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; }
   .proj .code :global(a:hover) { text-decoration-style: solid; }

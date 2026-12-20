@@ -14,7 +14,7 @@ export const site = {
     { label: 'LinkedIn', href: 'https://uk.linkedin.com/in/callum-macpherson-0b086724b' },
   ],
   about: [
-    'I am a software developer with 8+ years of experience in digital public services, using pragmatism to turn complex problems into simple solutions.',
+    'I am a software developer with 8+ years of experience in digital public services. I work mainly in C#, .NET and TypeScript, and I like turning complex problems into simple solutions.',
     'Most of my work is C# and TypeScript, with a focus on testing, accessibility and keeping systems simple enough to change safely.',
     'Outside work I build small tools and side projects, mostly to learn something new.',
   ],
@@ -36,7 +36,7 @@ export const site = {
         'Added S3 photo upload, replacing a clumsy Google Forms workflow',
         'Mentored junior and apprentice developers through pairing and code review',
       ],
-      tech: ['C#', '.NET', 'Next.js', 'TypeScript', 'AWS', 'Terraform', 'CircleCI'],
+      tech: ['C#', '.NET', 'TypeScript', 'React', 'Next.js', 'PostgreSQL', 'AWS', 'Terraform', 'Jest', 'Cypress'],
     },
     {
       role: 'Web Developer',
@@ -50,7 +50,7 @@ export const site = {
         'Created 5 reusable templates covering 90% of the council website',
         'Moved the toolchain from Gulp to Webpack to shrink bundles',
       ],
-      tech: ['C#', 'Vue.js', 'SCSS', 'Algolia', 'Webpack', 'PHP'],
+      tech: ['C#', 'Vue.js', 'PHP', 'SCSS', 'Algolia'],
     },
   ],
   caseStudies: [
