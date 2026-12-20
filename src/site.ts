@@ -2,7 +2,7 @@
 export const site = {
   name: 'Callum Macpherson',
   title: 'Callum Macpherson, software engineer',
-  description: 'Callum Macpherson is a software engineer building reliable public-sector digital services in the UK.',
+  description: 'Callum Macpherson is a UK software engineer working in digital public services. See side projects in C#, .NET and TypeScript, and get in touch.',
   location: 'United Kingdom',
   role: 'Software Engineer',
   employer: 'London Borough of Hackney',
