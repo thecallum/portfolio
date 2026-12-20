@@ -1,15 +1,13 @@
 ---
-// Landing page. Warm teal: Sora headline on a full-screen cover, stats strip,
-// hairline rows, a teal band and a dark footer block. Colours live in `colours` below.
+// Landing page. Warm teal: Sora headline on a full-screen cover,
+// hairline rows and a dark footer block. Colours live in `colours` below.
 import '@fontsource-variable/sora';
 import '@fontsource-variable/dm-sans';
 import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/600.css';
-// Preload the latin subsets used above the fold (headline, body, labels, logo).
+// Preload the latin subsets used above the fold (headline, body, labels).
 import soraUrl from '@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url';
 import dmSansUrl from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
 import plex400Url from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
-import plex600Url from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2?url';
 import Base from '../layouts/Base.astro';
 import Grain from '../components/Grain.astro';
 import ExternalLink from '../components/ExternalLink.astro';
@@ -19,46 +17,26 @@ import { site } from '../site';
 const colours = {
   bg: 'hsl(172 14% 87%)', // page
   ink: 'hsl(178 30% 14%)', // text, and the footer block background
-  band: 'hsl(172 20% 71%)', // quote band
   paper: '#f1eddf', // text on the footer block
   highlight: 'hsl(172 66% 28%)', // selected text: a mid teal with cream text on top (4.6:1)
 };
 const projects = await getProjects();
 ---
 
-<Base title={site.title} description={site.description} bg={colours.bg} color={colours.ink} preloadFonts={[soraUrl, dmSansUrl, plex400Url, plex600Url]}>
+<Base title={site.title} description={site.description} bg={colours.bg} color={colours.ink} preloadFonts={[soraUrl, dmSansUrl, plex400Url]}>
   <Grain opacity={0.17} />
-  <div class="d cover mono" style={`--ink:${colours.ink};--band:${colours.band};--paper:${colours.paper};--hl:${colours.highlight};--lab:'IBM Plex Mono', ui-monospace, monospace;--ls:dotted;--lc:color-mix(in srgb, ${colours.ink} 40%, transparent)`}>
+  <div class="d cover mono" style={`--ink:${colours.ink};--paper:${colours.paper};--hl:${colours.highlight};--lab:'IBM Plex Mono', ui-monospace, monospace;--ls:dotted;--lc:color-mix(in srgb, ${colours.ink} 40%, transparent)`}>
     <div class="first">
       <header class="top">
-        <a href="#top" class="logo">{site.name}</a>
-        <nav aria-label="Primary"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#ways">Ways of working</a><a href="#contact">Contact</a></nav>
+        <nav aria-label="Primary"><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
       </header>
 
       <section id="top" class="hero">
         <p class="eyebrow" data-reveal style="--i:0">{site.role} · {site.location}</p>
-        <h1 data-reveal style="--i:1">Quietly reliable software, built with care.</h1>
+        <h1 data-reveal style="--i:1">{site.name}</h1>
         <p class="sub" data-reveal style="--i:2">{site.about[0]}</p>
       </section>
-
-      <section class="stats" aria-label="In numbers">
-        {site.stats.map((s) => <div><strong>{s.value}</strong><span>{s.label}</span></div>)}
-      </section>
     </div>
-
-    <section id="work" class="sec">
-      <p class="eyebrow">Work</p>
-      {
-        site.caseStudies.map((c, i) => (
-          <article class="row">
-            <span class="n">{pad(i)}</span>
-            <h2>{c.title}</h2>
-            <div class="copy"><p>{c.summary}</p><p class="out">{c.outcome}</p></div>
-            <p class="metric"><strong>{c.metric.value}</strong><span>{c.metric.label}</span></p>
-          </article>
-        ))
-      }
-    </section>
 
     <section id="projects" class="sec">
       <p class="eyebrow">Side projects</p>
@@ -78,55 +56,12 @@ const projects = await getProjects();
       }
     </section>
 
-    <section id="experience" class="band">
-      <p class="eyebrow">Experience</p>
-      {site.experience.map((e) => <article class="yr"><h2>{e.period}</h2><div><h3>{e.role}, {e.org}</h3><p>{e.summary}</p><p class="tags">{e.tech.join(' / ')}</p></div></article>)}
-    </section>
-
-    <section id="ways" class="sec">
-      <p class="eyebrow">Ways of working</p>
-      <ol class="ways">{site.principles.map((p, i) => <li><span>{pad(i)}</span><h2>{p.title}</h2><p>{p.text}</p></li>)}</ol>
-    </section>
-
-
     <section id="contact" class="contact">
       <h2>Let's talk.</h2>
       <p><a href={`mailto:${site.email}`}>{site.email}</a>{site.links.map((l) => <ExternalLink href={l.href}>{l.label}</ExternalLink>)}</p>
     </section>
   </div>
 </Base>
-
-<script>
-  // Count the stat numbers up from zero when the strip scrolls into view.
-  // The final text is in the HTML, so this is skipped without JS or with reduced motion.
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const stats = document.querySelectorAll<HTMLElement>('.stats strong');
-  if (!reduce && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        io.unobserve(e.target);
-        const el = e.target as HTMLElement;
-        const m = (el.textContent ?? '').match(/^(\D*)(\d+)(.*)$/);
-        if (!m) continue;
-        const [, pre, num, post] = m;
-        const end = Number(num);
-        let start = 0;
-        const ms = 1200;
-        const tick = (now: number) => {
-          if (!start) start = now;
-          const t = Math.min((now - start) / ms, 1);
-          const eased = 1 - Math.pow(1 - t, 3);
-          el.textContent = pre + Math.round(end * eased) + post;
-          if (t < 1) requestAnimationFrame(tick);
-        };
-        el.textContent = pre + '0' + post;
-        setTimeout(() => requestAnimationFrame(tick), 700);
-      }
-    }, { threshold: 0.6 });
-    stats.forEach((el) => io.observe(el));
-  }
-</script>
 
 <style>
   /* Text selection. Cream on mid teal passes contrast (4.6:1), including in the dark footer block. */
@@ -138,53 +73,32 @@ const projects = await getProjects();
   .mono .eyebrow { font-size: 0.75rem; letter-spacing: 0.06em; }
 
   .first { display: flex; flex-direction: column; }
-  .cover .first { min-height: 100svh; }
-  .top { display: flex; justify-content: space-between; align-items: center; padding-block: 28px; }
-  .logo { font-family: 'Sora Variable', sans-serif; font-weight: 600; text-decoration: none; }
-  .mono .logo { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.01em; }
+  /* Shorter than the screen, so the first side project peeks in at the bottom. */
+  .cover .first { min-height: calc(100svh - 190px); }
+  .top { display: flex; justify-content: flex-end; align-items: center; padding-block: 28px; }
   nav { display: flex; gap: 26px; font-family: var(--lab); font-size: 0.9375rem; }
   .mono nav { font-size: 0.8125rem; }
   nav a { text-decoration: none; color: var(--soft); } nav a:hover { color: var(--ink); }
   @media (max-width: 720px) {
-    .top { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .top { justify-content: flex-start; }
     nav { flex-wrap: wrap; gap: 8px 20px; }
   }
 
   .hero { min-height: 88dvh; display: flex; flex-direction: column; justify-content: center; max-width: 1200px; padding-block: 56px; }
-  .cover .hero { flex: 1; min-height: 0; }
-  .cover .hero h1 { font-size: clamp(2.6rem, min(0.8rem + 7.6vw, 15svh), 8.4rem); }
+  .cover .hero { flex: 1; min-height: 0; padding-block: clamp(24px, 5svh, 56px); }
+  .cover .hero h1 { font-size: clamp(2.6rem, min(0.8rem + 7.6vw, 13svh), 7.25rem); }
   .cover .sub { margin-top: clamp(16px, 3svh, 40px); }
   .hero h1 { font-size: clamp(2.8rem, 0.8rem + 7.6vw, 8.4rem); }
   .sub { margin-top: 40px; max-width: 44ch; font-size: 1.1875rem; color: var(--soft); }
 
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); border-block: 1px var(--ls) var(--line); }
-  .stats div { padding: 32px 24px 32px 0; display: grid; gap: 4px; }
-  .stats div + div { padding-left: 24px; border-left: 1px var(--ls) var(--line); }
-  .stats strong { font-variant-numeric: tabular-nums; font-family: 'Sora Variable'; font-weight: 500; font-size: clamp(2rem, 1.4rem + 2vw, 3.2rem); letter-spacing: -0.04em; line-height: 1; }
-  .stats span { font-family: var(--lab); font-size: 0.875rem; color: var(--soft); }
-  .mono .stats span { font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; }
-  @media (max-width: 700px) {
-    .stats { grid-template-columns: 1fr 1fr; }
-    .stats div { padding: 20px 16px 20px 0; }
-    .stats div + div { padding-left: 0; border-left: 0; }
-    .stats div:nth-child(even) { padding-left: 16px; border-left: 1px var(--ls) var(--line); }
-    .stats div:nth-child(n+3) { border-top: 1px var(--ls) var(--line); }
-  }
-
-  .sec { padding-top: clamp(80px, 12vw, 180px); }
+  .sec { padding-top: clamp(32px, 6svh, 64px); }
   .row { display: grid; grid-template-columns: 56px 1.1fr 1.2fr 190px; gap: 24px 32px; padding-block: 44px; border-top: 1px var(--ls) var(--line); }
   .row h2 { font-size: clamp(1.8rem, 1rem + 2.4vw, 3.4rem); }
-  .copy { display: grid; gap: 12px; max-width: 46ch; color: var(--soft); } .out { color: var(--ink); }
+  .copy { display: grid; gap: 12px; max-width: 46ch; color: var(--soft); }
   .n { font-family: var(--lab); font-size: 0.8125rem; color: var(--soft); padding-top: 8px; }
   .metric { text-align: right; display: grid; } .metric strong { font-family: 'Sora Variable'; font-weight: 500; font-size: 2rem; letter-spacing: -0.03em; } .metric span { font-family: var(--lab); font-size: 0.8125rem; color: var(--soft); }
   @media (max-width: 900px) { .row { grid-template-columns: 1fr; gap: 12px; } .metric { text-align: left; } }
 
-  .band { margin: clamp(80px, 12vw, 180px) calc(-1 * var(--pad)) 0; padding: clamp(64px, 9vw, 130px) var(--pad); background: var(--band); }
-
-  .yr { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px 32px; padding-block: 44px; border-top: 1px var(--ls) var(--line); }
-  .yr > h2 { font-size: clamp(2rem, 1rem + 3vw, 4rem); } .yr h3 { font-size: 1.5rem; margin-bottom: 12px; } .yr p { color: var(--soft); max-width: 56ch; }
-  @media (max-width: 800px) { .yr { grid-template-columns: 1fr; } }
-  .yr .tags { margin-top: 16px; }
   .proj { padding-block: 36px; }
   .proj h2 { font-size: clamp(1.6rem, 1rem + 1.8vw, 2.6rem); }
   .tags { font-family: var(--lab); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; }
@@ -192,10 +106,6 @@ const projects = await getProjects();
   .proj .code :global(a) { color: var(--ink); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; }
   .proj .code :global(a:hover) { text-decoration-style: solid; }
   .metric .st { font-size: 1.25rem; letter-spacing: -0.02em; }
-  .ways { list-style: none; margin: 0; padding: 0; }
-  .ways li { display: grid; grid-template-columns: 56px 1fr 1.2fr; gap: 12px 32px; align-items: baseline; padding-block: 36px; border-top: 1px var(--ls) var(--line); }
-  .ways span { font-family: var(--lab); font-size: 0.8125rem; color: var(--soft); } .ways h2 { font-size: clamp(1.5rem, 1rem + 1.6vw, 2.4rem); } .ways p { color: var(--soft); max-width: 50ch; }
-  @media (max-width: 800px) { .ways li { grid-template-columns: 1fr; } }
 
   .contact { margin: clamp(80px, 12vw, 180px) calc(-1 * var(--pad)) 0; padding: clamp(80px, 12vw, 180px) var(--pad); background: var(--ink); color: var(--paper); }
   .contact h2 { font-size: clamp(3.5rem, 0.5rem + 12vw, 12rem); line-height: 0.9; }

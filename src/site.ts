@@ -14,7 +14,7 @@ export const site = {
     { label: 'LinkedIn', href: 'https://uk.linkedin.com/in/callum-macpherson-0b086724b' },
   ],
   about: [
-    'I am a software engineer with 8+ years of experience in digital public services. I work mainly in C#, .NET and TypeScript, and I like turning complex problems into simple solutions.',
+    'I have 8+ years of experience in digital public services. I work mainly in C#, .NET and TypeScript, and I like turning complex problems into simple solutions.',
     'Most of my work is C# and TypeScript, with a focus on testing, accessibility and keeping systems simple enough to change safely.',
     'Outside work I build small tools and side projects, mostly to learn something new.',
   ],
